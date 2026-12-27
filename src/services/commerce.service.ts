@@ -22,16 +22,25 @@ export async function getUserProfile(userId: string, db: Queryable = pool): Prom
   return result.rows[0];
 }
 
-export async function createUserCart(userId: string, defaultBudget: number, db: Queryable = pool): Promise<void> {
+
+export async function createUserCart(
+  userId: string,
+  defaultBudget: number,
+  budgetIsExplicit = false,
+  db: Queryable = pool
+): Promise<void> {
   await db.query(
-    `INSERT INTO carts (user_id,budget_cap) VALUES ($1,$2)
-     ON CONFLICT (user_id) DO NOTHING`, [userId, defaultBudget]
+    `INSERT INTO carts (user_id, budget_cap, budget_is_explicit)
+     VALUES ($1, $2, $3)
+     ON CONFLICT (user_id) DO NOTHING`,
+    [userId, defaultBudget, budgetIsExplicit]
   );
 }
 
+
 export async function getCart(userId: string, db: Queryable = pool): Promise<CartView> {
   const user = await getUserProfile(userId, db);
-  await createUserCart(userId, user.default_budget, db);
+  await createUserCart(userId, user.default_budget,false, db);
   const cartResult = await db.query<{
     id: string; user_id: string; restaurant_id: string | null; version: number;
     budget_cap: number; budget_is_explicit: boolean; restaurant_name: string | null;

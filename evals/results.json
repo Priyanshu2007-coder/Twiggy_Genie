@@ -1,0 +1,787 @@
+{
+  "generated_at": "2026-12-27T11:00:11.506Z",
+  "api_base_url": "https://twiggy-genie-10un.onrender.com",
+  "intents_executed": 1,
+  "successful_tasks": 0,
+  "failed_tasks": 1,
+  "task_success_rate_percent": 0,
+  "constraint_violations": 0,
+  "violation_breakdown": {},
+  "average_tool_calls": 6,
+  "average_latency_ms": 14304,
+  "input_tokens": 31150,
+  "output_tokens": 305,
+  "estimated_model_cost_usd": 0,
+  "cost_note": "Fallback mode costs $0 in model tokens. Gemini cost is calculated only when MODEL_INPUT_PRICE_PER_MILLION_USD and MODEL_OUTPUT_PRICE_PER_MILLION_USD are configured from the provider pricing page; otherwise it is null.",
+  "results": [
+    {
+      "intent_id": 22,
+      "passed": false,
+      "latency_ms": 14304,
+      "tool_calls": 6,
+      "tool_call_details": [
+        {
+          "toolName": "search_restaurants",
+          "input": {
+            "query": "chicken biryani",
+            "cuisine": "Biryani",
+            "city": "Hyderabad",
+            "max_budget": 500
+          }
+        },
+        {
+          "toolName": "get_menu",
+          "input": {
+            "restaurant_id": "R076"
+          }
+        },
+        {
+          "toolName": "add_to_cart",
+          "input": {
+            "dish_id": "D1897",
+            "quantity": 2,
+            "operation": "add"
+          }
+        },
+        {
+          "toolName": "add_to_cart",
+          "input": {
+            "dish_id": "D2481",
+            "quantity": 1,
+            "operation": "add"
+          }
+        },
+        {
+          "toolName": "view_cart",
+          "input": {}
+        },
+        {
+          "toolName": "preview_order",
+          "input": {}
+        }
+      ],
+      "tool_result_details": [
+        {
+          "toolName": "search_restaurants",
+          "output": [
+            {
+              "restaurant_id": "R100",
+              "name": "Masala Point 100",
+              "city": "Hyderabad",
+              "cuisine": "Biryani",
+              "rating": 3.9,
+              "is_open": true,
+              "distance_km": 2.67,
+              "estimated_eta_minutes": 19,
+              "matching_dishes": [
+                {
+                  "id": "D2481",
+                  "name": "Hyderabadi Chicken Biryani (Special)",
+                  "veg_type": "nonveg",
+                  "jain_friendly": false,
+                  "spice_level": 4,
+                  "allergens": [],
+                  "price": 228,
+                  "prep_minutes": 12,
+                  "estimated_total": 269,
+                  "estimated_eta_minutes": 19
+                },
+                {
+                  "id": "D2489",
+                  "name": "Hyderabadi Chicken Biryani (Special)",
+                  "veg_type": "nonveg",
+                  "jain_friendly": false,
+                  "spice_level": 5,
+                  "allergens": [],
+                  "price": 343,
+                  "prep_minutes": 15,
+                  "estimated_total": 390,
+                  "estimated_eta_minutes": 22
+                },
+                {
+                  "id": "D2490",
+                  "name": "Hyderabadi Chicken Biryani (Large)",
+                  "veg_type": "nonveg",
+                  "jain_friendly": false,
+                  "spice_level": 4,
+                  "allergens": [],
+                  "price": 228,
+                  "prep_minutes": 18,
+                  "estimated_total": 269,
+                  "estimated_eta_minutes": 25
+                },
+                {
+                  "id": "D2486",
+                  "name": "Hyderabadi Chicken Biryani (Large)",
+                  "veg_type": "nonveg",
+                  "jain_friendly": false,
+                  "spice_level": 4,
+                  "allergens": [],
+                  "price": 228,
+                  "prep_minutes": 30,
+                  "estimated_total": 269,
+                  "estimated_eta_minutes": 37
+                }
+              ]
+            },
+            {
+              "restaurant_id": "R076",
+              "name": "Tiffin Express 76",
+              "city": "Hyderabad",
+              "cuisine": "Biryani",
+              "rating": 4.7,
+              "is_open": true,
+              "distance_km": 3.89,
+              "estimated_eta_minutes": 22,
+              "matching_dishes": [
+                {
+                  "id": "D1898",
+                  "name": "Hyderabadi Chicken Biryani (Combo)",
+                  "veg_type": "nonveg",
+                  "jain_friendly": false,
+                  "spice_level": 5,
+                  "allergens": [],
+                  "price": 286,
+                  "prep_minutes": 12,
+                  "estimated_total": 330,
+                  "estimated_eta_minutes": 22
+                },
+                {
+                  "id": "D1880",
+                  "name": "Hyderabadi Chicken Biryani",
+                  "veg_type": "nonveg",
+                  "jain_friendly": false,
+                  "spice_level": 4,
+                  "allergens": [],
+                  "price": 286,
+                  "prep_minutes": 12,
+                  "estimated_total": 330,
+                  "estimated_eta_minutes": 22
+                },
+                {
+                  "id": "D1897",
+                  "name": "Hyderabadi Chicken Biryani (Regular)",
+                  "veg_type": "nonveg",
+                  "jain_friendly": false,
+                  "spice_level": 4,
+                  "allergens": [],
+                  "price": 228,
+                  "prep_minutes": 12,
+                  "estimated_total": 269,
+                  "estimated_eta_minutes": 22
+                },
+                {
+                  "id": "D1878",
+                  "name": "Hyderabadi Chicken Biryani",
+                  "veg_type": "nonveg",
+                  "jain_friendly": false,
+                  "spice_level": 4,
+                  "allergens": [],
+                  "price": 228,
+                  "prep_minutes": 18,
+                  "estimated_total": 269,
+                  "estimated_eta_minutes": 28
+                },
+                {
+                  "id": "D1900",
+                  "name": "Hyderabadi Chicken Biryani (Combo)",
+                  "veg_type": "nonveg",
+                  "jain_friendly": false,
+                  "spice_level": 4,
+                  "allergens": [],
+                  "price": 286,
+                  "prep_minutes": 20,
+                  "estimated_total": 330,
+                  "estimated_eta_minutes": 30
+                }
+              ]
+            },
+            {
+              "restaurant_id": "R004",
+              "name": "Royal Corner 4",
+              "city": "Hyderabad",
+              "cuisine": "Biryani",
+              "rating": 4.1,
+              "is_open": true,
+              "distance_km": 6.43,
+              "estimated_eta_minutes": 26,
+              "matching_dishes": [
+                {
+                  "id": "D0083",
+                  "name": "Hyderabadi Chicken Biryani (Combo)",
+                  "veg_type": "nonveg",
+                  "jain_friendly": false,
+                  "spice_level": 3,
+                  "allergens": [],
+                  "price": 343,
+                  "prep_minutes": 10,
+                  "estimated_total": 390,
+                  "estimated_eta_minutes": 26
+                },
+                {
+                  "id": "D0092",
+                  "name": "Hyderabadi Chicken Biryani (Large)",
+                  "veg_type": "nonveg",
+                  "jain_friendly": false,
+                  "spice_level": 4,
+                  "allergens": [],
+                  "price": 286,
+                  "prep_minutes": 12,
+                  "estimated_total": 330,
+                  "estimated_eta_minutes": 28
+                },
+                {
+                  "id": "D0089",
+                  "name": "Hyderabadi Chicken Biryani (Large)",
+                  "veg_type": "nonveg",
+                  "jain_friendly": false,
+                  "spice_level": 4,
+                  "allergens": [],
+                  "price": 286,
+                  "prep_minutes": 18,
+                  "estimated_total": 330,
+                  "estimated_eta_minutes": 34
+                },
+                {
+                  "id": "D0091",
+                  "name": "Hyderabadi Chicken Biryani (Combo)",
+                  "veg_type": "nonveg",
+                  "jain_friendly": false,
+                  "spice_level": 4,
+                  "allergens": [],
+                  "price": 228,
+                  "prep_minutes": 30,
+                  "estimated_total": 269,
+                  "estimated_eta_minutes": 46
+                }
+              ]
+            },
+            {
+              "restaurant_id": "R028",
+              "name": "Urban Express 28",
+              "city": "Hyderabad",
+              "cuisine": "Biryani",
+              "rating": 3.6,
+              "is_open": true,
+              "distance_km": 9.8,
+              "estimated_eta_minutes": 34,
+              "matching_dishes": [
+                {
+                  "id": "D0695",
+                  "name": "Hyderabadi Chicken Biryani (Combo)",
+                  "veg_type": "nonveg",
+                  "jain_friendly": false,
+                  "spice_level": 5,
+                  "allergens": [],
+                  "price": 272,
+                  "prep_minutes": 10,
+                  "estimated_total": 316,
+                  "estimated_eta_minutes": 34
+                },
+                {
+                  "id": "D0700",
+                  "name": "Hyderabadi Chicken Biryani (Large)",
+                  "veg_type": "nonveg",
+                  "jain_friendly": false,
+                  "spice_level": 3,
+                  "allergens": [],
+                  "price": 272,
+                  "prep_minutes": 12,
+                  "estimated_total": 316,
+                  "estimated_eta_minutes": 36
+                },
+                {
+                  "id": "D0680",
+                  "name": "Hyderabadi Chicken Biryani",
+                  "veg_type": "nonveg",
+                  "jain_friendly": false,
+                  "spice_level": 4,
+                  "allergens": [],
+                  "price": 409,
+                  "prep_minutes": 20,
+                  "estimated_total": 459,
+                  "estimated_eta_minutes": 44
+                },
+                {
+                  "id": "D0694",
+                  "name": "Hyderabadi Chicken Biryani (Combo)",
+                  "veg_type": "nonveg",
+                  "jain_friendly": false,
+                  "spice_level": 3,
+                  "allergens": [],
+                  "price": 409,
+                  "prep_minutes": 30,
+                  "estimated_total": 459,
+                  "estimated_eta_minutes": 54
+                },
+                {
+                  "id": "D0686",
+                  "name": "Hyderabadi Chicken Biryani (Large)",
+                  "veg_type": "nonveg",
+                  "jain_friendly": false,
+                  "spice_level": 3,
+                  "allergens": [],
+                  "price": 272,
+                  "prep_minutes": 30,
+                  "estimated_total": 316,
+                  "estimated_eta_minutes": 54
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "toolName": "get_menu",
+          "output": {
+            "restaurant": {
+              "id": "R076",
+              "name": "Tiffin Express 76",
+              "city": "Hyderabad",
+              "cuisine": "Biryani",
+              "rating": 4.7,
+              "is_open": true,
+              "estimated_eta_minutes": 20
+            },
+            "dishes": [
+              {
+                "id": "D1898",
+                "name": "Hyderabadi Chicken Biryani (Combo)",
+                "veg_type": "nonveg",
+                "jain_friendly": false,
+                "spice_level": 5,
+                "allergens": [],
+                "price": 286,
+                "prep_minutes": 12,
+                "estimated_eta_minutes": 22,
+                "rating": 4.8
+              },
+              {
+                "id": "D1894",
+                "name": "Mutton Biryani (Special)",
+                "veg_type": "nonveg",
+                "jain_friendly": false,
+                "spice_level": 5,
+                "allergens": [],
+                "price": 343,
+                "prep_minutes": 15,
+                "estimated_eta_minutes": 25,
+                "rating": 4.7
+              },
+              {
+                "id": "D1892",
+                "name": "Paneer Biryani (Special)",
+                "veg_type": "veg",
+                "jain_friendly": false,
+                "spice_level": 4,
+                "allergens": [
+                  "dairy",
+                  "tree_nut"
+                ],
+                "price": 343,
+                "prep_minutes": 10,
+                "estimated_eta_minutes": 20,
+                "rating": 4.6
+              },
+              {
+                "id": "D1888",
+                "name": "Mutton Biryani (Combo)",
+                "veg_type": "nonveg",
+                "jain_friendly": false,
+                "spice_level": 3,
+                "allergens": [],
+                "price": 286,
+                "prep_minutes": 30,
+                "estimated_eta_minutes": 40,
+                "rating": 4.5
+              },
+              {
+                "id": "D1880",
+                "name": "Hyderabadi Chicken Biryani",
+                "veg_type": "nonveg",
+                "jain_friendly": false,
+                "spice_level": 4,
+                "allergens": [],
+                "price": 286,
+                "prep_minutes": 12,
+                "estimated_eta_minutes": 22,
+                "rating": 4.5
+              },
+              {
+                "id": "D1876",
+                "name": "Mutton Biryani",
+                "veg_type": "nonveg",
+                "jain_friendly": false,
+                "spice_level": 4,
+                "allergens": [],
+                "price": 286,
+                "prep_minutes": 25,
+                "estimated_eta_minutes": 35,
+                "rating": 4.4
+              },
+              {
+                "id": "D1890",
+                "name": "Mutton Biryani (Combo)",
+                "veg_type": "nonveg",
+                "jain_friendly": false,
+                "spice_level": 4,
+                "allergens": [],
+                "price": 343,
+                "prep_minutes": 20,
+                "estimated_eta_minutes": 30,
+                "rating": 4.4
+              },
+              {
+                "id": "D1893",
+                "name": "Paneer Biryani (Regular)",
+                "veg_type": "veg",
+                "jain_friendly": false,
+                "spice_level": 4,
+                "allergens": [
+                  "dairy",
+                  "tree_nut"
+                ],
+                "price": 343,
+                "prep_minutes": 10,
+                "estimated_eta_minutes": 20,
+                "rating": 4.4
+              },
+              {
+                "id": "D1882",
+                "name": "Egg Biryani (Regular)",
+                "veg_type": "egg",
+                "jain_friendly": false,
+                "spice_level": 3,
+                "allergens": [
+                  "egg"
+                ],
+                "price": 343,
+                "prep_minutes": 25,
+                "estimated_eta_minutes": 35,
+                "rating": 4.3
+              },
+              {
+                "id": "D1884",
+                "name": "Veg Dum Biryani (Special)",
+                "veg_type": "veg",
+                "jain_friendly": false,
+                "spice_level": 3,
+                "allergens": [
+                  "tree_nut"
+                ],
+                "price": 286,
+                "prep_minutes": 18,
+                "estimated_eta_minutes": 28,
+                "rating": 4.3
+              },
+              {
+                "id": "D1883",
+                "name": "Egg Biryani (Special)",
+                "veg_type": "egg",
+                "jain_friendly": false,
+                "spice_level": 3,
+                "allergens": [
+                  "egg"
+                ],
+                "price": 228,
+                "prep_minutes": 12,
+                "estimated_eta_minutes": 22,
+                "rating": 3.9
+              },
+              {
+                "id": "D1891",
+                "name": "Egg Biryani (Combo)",
+                "veg_type": "egg",
+                "jain_friendly": false,
+                "spice_level": 2,
+                "allergens": [
+                  "egg"
+                ],
+                "price": 343,
+                "prep_minutes": 18,
+                "estimated_eta_minutes": 28,
+                "rating": 3.9
+              },
+              {
+                "id": "D1886",
+                "name": "Veg Dum Biryani (Large)",
+                "veg_type": "veg",
+                "jain_friendly": false,
+                "spice_level": 3,
+                "allergens": [
+                  "tree_nut"
+                ],
+                "price": 343,
+                "prep_minutes": 18,
+                "estimated_eta_minutes": 28,
+                "rating": 3.7
+              },
+              {
+                "id": "D1885",
+                "name": "Paneer Biryani (Combo)",
+                "veg_type": "veg",
+                "jain_friendly": false,
+                "spice_level": 4,
+                "allergens": [
+                  "dairy",
+                  "tree_nut"
+                ],
+                "price": 286,
+                "prep_minutes": 18,
+                "estimated_eta_minutes": 28,
+                "rating": 3.6
+              },
+              {
+                "id": "D1896",
+                "name": "Mutton Biryani (Regular)",
+                "veg_type": "nonveg",
+                "jain_friendly": false,
+                "spice_level": 4,
+                "allergens": [],
+                "price": 228,
+                "prep_minutes": 12,
+                "estimated_eta_minutes": 22,
+                "rating": 3.6
+              },
+              {
+                "id": "D1879",
+                "name": "Veg Dum Biryani",
+                "veg_type": "veg",
+                "jain_friendly": false,
+                "spice_level": 2,
+                "allergens": [
+                  "tree_nut"
+                ],
+                "price": 228,
+                "prep_minutes": 25,
+                "estimated_eta_minutes": 35,
+                "rating": 3.4
+              },
+              {
+                "id": "D1900",
+                "name": "Hyderabadi Chicken Biryani (Combo)",
+                "veg_type": "nonveg",
+                "jain_friendly": false,
+                "spice_level": 4,
+                "allergens": [],
+                "price": 286,
+                "prep_minutes": 20,
+                "estimated_eta_minutes": 30,
+                "rating": 3.3
+              },
+              {
+                "id": "D1889",
+                "name": "Hyderabadi Chicken Biryani (Special)",
+                "veg_type": "nonveg",
+                "jain_friendly": false,
+                "spice_level": 3,
+                "allergens": [],
+                "price": 286,
+                "prep_minutes": 25,
+                "estimated_eta_minutes": 35,
+                "rating": 3.3
+              },
+              {
+                "id": "D1881",
+                "name": "Egg Biryani (Combo)",
+                "veg_type": "egg",
+                "jain_friendly": false,
+                "spice_level": 2,
+                "allergens": [
+                  "egg"
+                ],
+                "price": 228,
+                "prep_minutes": 10,
+                "estimated_eta_minutes": 20,
+                "rating": 3.2
+              },
+              {
+                "id": "D1895",
+                "name": "Veg Dum Biryani (Special)",
+                "veg_type": "veg",
+                "jain_friendly": false,
+                "spice_level": 2,
+                "allergens": [
+                  "tree_nut"
+                ],
+                "price": 228,
+                "prep_minutes": 20,
+                "estimated_eta_minutes": 30,
+                "rating": 3.2
+              },
+              {
+                "id": "D1877",
+                "name": "Hyderabadi Chicken Biryani",
+                "veg_type": "nonveg",
+                "jain_friendly": false,
+                "spice_level": 3,
+                "allergens": [],
+                "price": 343,
+                "prep_minutes": 20,
+                "estimated_eta_minutes": 30,
+                "rating": 3.2
+              },
+              {
+                "id": "D1887",
+                "name": "Paneer Biryani (Special)",
+                "veg_type": "veg",
+                "jain_friendly": false,
+                "spice_level": 2,
+                "allergens": [
+                  "dairy",
+                  "tree_nut"
+                ],
+                "price": 286,
+                "prep_minutes": 25,
+                "estimated_eta_minutes": 35,
+                "rating": 3.1
+              },
+              {
+                "id": "D1899",
+                "name": "Veg Dum Biryani (Special)",
+                "veg_type": "veg",
+                "jain_friendly": false,
+                "spice_level": 4,
+                "allergens": [
+                  "tree_nut"
+                ],
+                "price": 286,
+                "prep_minutes": 25,
+                "estimated_eta_minutes": 35,
+                "rating": 3.1
+              },
+              {
+                "id": "D1878",
+                "name": "Hyderabadi Chicken Biryani",
+                "veg_type": "nonveg",
+                "jain_friendly": false,
+                "spice_level": 4,
+                "allergens": [],
+                "price": 228,
+                "prep_minutes": 18,
+                "estimated_eta_minutes": 28,
+                "rating": 3.1
+              },
+              {
+                "id": "D1897",
+                "name": "Hyderabadi Chicken Biryani (Regular)",
+                "veg_type": "nonveg",
+                "jain_friendly": false,
+                "spice_level": 4,
+                "allergens": [],
+                "price": 228,
+                "prep_minutes": 12,
+                "estimated_eta_minutes": 22,
+                "rating": 3
+              }
+            ]
+          }
+        },
+        {
+          "toolName": "add_to_cart",
+          "output": {
+            "id": "a624c8a3-8fdc-4efc-9056-f318deea350d",
+            "user_id": "132ba787-1cc0-48b8-818c-0dbddb78f205",
+            "restaurant_id": "R100",
+            "restaurant_name": "Masala Point 100",
+            "version": 2,
+            "budget_cap": 500,
+            "budget_is_explicit": true,
+            "items": [
+              {
+                "id": "7c428f04-d968-47a0-ac94-bce20b538ecc",
+                "dish_id": "D2481",
+                "name": "Hyderabadi Chicken Biryani (Special)",
+                "quantity": 1,
+                "unit_price": 228,
+                "allergens": [],
+                "allergens_known": true,
+                "veg_type": "nonveg",
+                "jain_friendly": false,
+                "spice_level": 4,
+                "line_total": 228
+              }
+            ],
+            "subtotal": 228,
+            "delivery_fee": 30,
+            "taxes": 11,
+            "total": 269
+          }
+        },
+        {
+          "toolName": "view_cart",
+          "output": {
+            "id": "a624c8a3-8fdc-4efc-9056-f318deea350d",
+            "user_id": "132ba787-1cc0-48b8-818c-0dbddb78f205",
+            "restaurant_id": "R100",
+            "restaurant_name": "Masala Point 100",
+            "version": 2,
+            "budget_cap": 500,
+            "budget_is_explicit": true,
+            "items": [
+              {
+                "id": "7c428f04-d968-47a0-ac94-bce20b538ecc",
+                "dish_id": "D2481",
+                "name": "Hyderabadi Chicken Biryani (Special)",
+                "quantity": 1,
+                "unit_price": 228,
+                "allergens": [],
+                "allergens_known": true,
+                "veg_type": "nonveg",
+                "jain_friendly": false,
+                "spice_level": 4,
+                "line_total": 228
+              }
+            ],
+            "subtotal": 228,
+            "delivery_fee": 30,
+            "taxes": 11,
+            "total": 269
+          }
+        },
+        {
+          "toolName": "preview_order",
+          "output": {
+            "confirmation_id": "conf_7191f405d4e81b6a5b015454b6e53b1f9931dffc6f952706",
+            "expires_in_seconds": 300,
+            "items": [
+              {
+                "id": "7c428f04-d968-47a0-ac94-bce20b538ecc",
+                "dish_id": "D2481",
+                "name": "Hyderabadi Chicken Biryani (Special)",
+                "quantity": 1,
+                "unit_price": 228,
+                "allergens": [],
+                "allergens_known": true,
+                "veg_type": "nonveg",
+                "jain_friendly": false,
+                "spice_level": 4,
+                "line_total": 228
+              }
+            ],
+            "subtotal": 228,
+            "delivery_fee": 30,
+            "taxes": 11,
+            "total": 269,
+            "estimated_eta_minutes": 19,
+            "requires_additional_confirmation": false,
+            "additional_confirmation_reason": null
+          }
+        }
+      ],
+      "errors": [
+        {
+          "toolName": "add_to_cart",
+          "error": "This change would exceed your explicit cart budget of ₹500. Remove an item or choose a lower-priced dish."
+        }
+      ],
+      "violations": [],
+      "response_excerpt": "Your budget of ₹500 fits one portion of **Hyderabadi Chicken Biryani (Special)** from Masala Point 100 (two regular portions would exceed your budget). \n\nHere are the order details (filtered safely for your profile):\n\n* ",
+      "preview_total": 269,
+      "pending_confirmation": true,
+      "agent_mode": "gemini",
+      "input_tokens": 31150,
+      "output_tokens": 305,
+      "estimated_model_cost_usd": 0
+    }
+  ]
+}

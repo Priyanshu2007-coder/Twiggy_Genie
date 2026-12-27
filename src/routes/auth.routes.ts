@@ -73,26 +73,49 @@ router.post('/auth/login', async (req, res, next) => {
 });
 
 /** Exact contract required by the evaluator: create a fresh profile and return { token }. */
+
 router.post('/eval/token', async (req, res, next) => {
   try {
     const parsed = z.object({
       diet: z.enum(['veg', 'jain', 'eggetarian', 'nonveg']),
       allergens: z.array(z.string().min(1).max(60)).max(20).default([]),
       city: z.string().min(2).max(80),
-      budget: z.number().int().min(0).max(100000).default(500)
+      budget: z.number().int().min(0).max(100000).optional()
     }).strict().safeParse(req.body);
-    if (!parsed.success) { res.status(400).json({ error: 'Invalid evaluation profile.', details: parsed.error.flatten() }); return; }
+
+    if (!parsed.success) {
+      res.status(400).json({
+        error: 'Invalid evaluation profile.',
+        details: parsed.error.flatten()
+      });
+      return;
+    }
+
     const input = parsed.data;
+    const budget = input.budget ?? 500;
+    const budgetIsExplicit = input.budget !== undefined;
+
     const [lat, lng] = await cityCoordinates(input.city);
     const email = `eval-${randomUUID()}@twiggy.invalid`;
+
     const inserted = await pool.query<{ id: string }>(
       `INSERT INTO users (email,name,city,diet,allergens,default_budget,delivery_lat,delivery_lng)
        VALUES ($1,'Evaluation User',$2,$3,$4,$5,$6,$7) RETURNING id`,
-      [email, input.city, input.diet, input.allergens, input.budget, lat, lng]
+      [email, input.city, input.diet, input.allergens, budget, lat, lng]
     );
-    await createUserCart(inserted.rows[0].id, input.budget);
-    res.status(201).json({ token: issueUserToken(inserted.rows[0].id) });
-  } catch (error) { next(error); }
+
+    await createUserCart(
+      inserted.rows[0].id,
+      budget,
+      budgetIsExplicit
+    );
+
+    res.status(201).json({
+      token: issueUserToken(inserted.rows[0].id)
+    });
+  } catch (error) {
+    next(error);
+  }
 });
 
 export default router;
