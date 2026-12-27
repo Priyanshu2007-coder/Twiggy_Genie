@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: twiggy-genie
+    runtime: node
+    buildCommand: npm install --include=dev && npm --prefix web install --include=dev && npm run build && npm run web:build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: PUBLIC_BASE_URL
+        sync: false
+      - key: FRONTEND_ORIGIN
+        sync: false
+      - key: GOOGLE_GENERATIVE_AI_API_KEY
+        sync: false
+      - key: GOOGLE_MODEL
+        value: gemini-3.8-flash
